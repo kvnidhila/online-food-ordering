@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery App - Our Services</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .services-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            background-color: #fff;
+        }
+
+        .service-card:hover {
+            transform: scale(1.03);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .service-details {
+            display: none;
+            padding: 15px;
+            border-top: 1px solid #e0e0e0;
+            color: #555;
+        }
+
+        .service-details p {
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Food Delivery App</h1>
+    </header>
+
+    <div class="services-container">
+        <div class="service-card" onclick="toggleServiceDetails(1)">
+            <h2 class="service-title">Fast Delivery</h2>
+            <div class="service-details" id="service-details-1">
+                <p>Get your favorite food delivered quickly and reliably.</p>
+                <p>Real-time order tracking for a hassle-free experience.</p>
+            </div>
+        </div>
+
+        <div class="service-card" onclick="toggleServiceDetails(2)">
+            <h2 class="service-title">Diverse Cuisines</h2>
+            <div class="service-details" id="service-details-2">
+                <p>Explore a wide range of cuisines from top-rated restaurants.</p>
+                <p>Exclusive partnerships for unique and delicious options.</p>
+            </div>
+        </div>
+
+        <div class="service-card" onclick="toggleServiceDetails(3)">
+            <h2 class="service-title">Secure Payments</h2>
+            <div class="service-details" id="service-details-3">
+                <p>Choose from various payment options for a secure and convenient checkout.</p>
+                <p>Loyalty programs and discounts available for regular customers.</p>
+            </div>
+        </div>
+
+        <button onclick="toggleAllServiceDetails()">Toggle All Services</button>
+    </div>
+
+    <script>
+        function toggleServiceDetails(serviceNumber) {
+            const serviceDetails = document.getElementById(`service-details-${serviceNumber}`);
+            serviceDetails.style.display = serviceDetails.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function toggleAllServiceDetails() {
+            const allServiceDetails = document.querySelectorAll('.service-details');
+            allServiceDetails.forEach(serviceDetails => {
+                serviceDetails.style.display = serviceDetails.style.display === 'block' ? 'none' : 'block';
+            });
+        }
+    </script>
+
+</body>
+</html>

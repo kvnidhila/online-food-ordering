@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Food Delivery App - Signup</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom right, #ff6347, #ffdb58);
+            z-index: -1;
+        }
+
+        header {
+            background: linear-gradient(to bottom, #333, #222);
+            color: #fff;
+            text-align: center;
+            padding: 1em;
+            font-size: 2em;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        section {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+       @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 15px;
+            background-color: #ff6347;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #cc4c37;
+        }
+
+       
+
+        p {
+            margin-top: 15px;
+            text-align: center;
+            color: #555;
+        }
+
+        a {
+            color: #ff6347;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <p1>Delicious Bites</p1>
+    <p>Order Your Favorite Meals</p>
+</header>
+
+<section>
+    <h2>Create an Account</h2>
+    <form id="signupForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+
+        <button type="button" id="signupButton" onclick="submitForm()">Sign Up</button>
+    </form>
+
+    <p>Already have an account? <a href="loginpage.html">Log in here</a>.</p>
+</section>
+
+<script>
+    function submitForm() 
+    {
+        var form = document.getElementById("signupForm");
+        const signupButton = document.getElementById("signupButton");
+
+        if (form.checkValidity()) {
+            alert("Signup successful! Redirecting to login page.");
+            window.location.href = "loginpage.html";
+        } else {
+            alert("Please fill in all required fields.");
+        }
+
+        
+
+     
+    }
+</script>
+
+</body>
+</html>

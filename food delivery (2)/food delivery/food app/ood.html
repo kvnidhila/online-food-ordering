@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery App - Order Page</title>
+    <style>
+        /* (existing styles) */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="order-form">
+            <h2><b>Place Your Order</b></h2>
+            <form id="food-order-form">
+                <!-- (existing form fields) -->
+
+                <label for="payment-method">Payment Method:</label>
+                <select id="payment-method" name="payment-method">
+                    <option value="credit-card">Credit Card</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="cash">Cash on Delivery</option>
+                </select>
+
+                <!-- Display the total amount -->
+                <p id="total-amount">Total Amount: $0.00</p>
+
+                <div class="button-container">
+                    <button type="button" onclick="clearForm()" class="clear">Clear</button>
+                    <button type="button" onclick="placeOrder()">Place Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function placeOrder() {
+            // Get form data
+            const name = document.getElementById("name").value;
+            const phone = document.getElementById("phone").value;
+            const foodItem = document.getElementById("food-item").value;
+            const quantity = parseInt(document.getElementById("quantity").value); // Parse quantity as an integer
+            const deliveryAddress = document.getElementById("delivery-address").value;
+            const paymentMethod = document.getElementById("payment-method").value;
+
+            // Validate form data
+            if (!name || !phone || !foodItem || !quantity || !deliveryAddress || !paymentMethod) {
+                alert("Please fill in all the required fields.");
+                return;
+            }
+
+            // Calculate total amount based on quantity (you can adjust the price per item as needed)
+            const pricePerItem = getPricePerItem(foodItem); // Define a function to get the price per item
+            const totalAmount = calculateTotalAmount(quantity, pricePerItem);
+
+            // Display the total amount on the webpage
+            document.getElementById("total-amount").textContent = "Total Amount: $" + totalAmount.toFixed(2);
+
+            // Create an object with the order details
+            const orderDetails = {
+                name,
+                phone,
+                foodItem,
+                quantity,
+                deliveryAddress,
+                paymentMethod,
+                totalAmount
+            };
+
+            // Send the order details to the backend (you need to implement this part)
+
+            // For demonstration purposes, log the order details to the console
+            console.log("Order Placed:", orderDetails);
+
+            // Show success alert
+            alert("Order Placed Successfully!\nTotal Amount: $" + totalAmount.toFixed(2) + "\nThank you for your order!");
+
+            // Clear the form after successful order placement
+            clearForm();
+        }
+
+        function getPricePerItem(foodItem) {
+            // Define the price per item for each food item (you can adjust these values)
+            const prices = {
+                burger: 5.99,
+                pizza: 8.99,
+                pasta: 7.99
+            };
+
+            return prices[foodItem] || 0; // Return the price or 0 if the food item is not found
+        }
+
+        function calculateTotalAmount(quantity, pricePerItem) {
+            return quantity * pricePerItem;
+        }
+
+        function clearForm() {
+            // Clear all input fields and text area
+            document.getElementById("name").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("food-item").value = "burger";
+            document.getElementById("quantity").value = "1";
+            document.getElementById("delivery-address").value = "";
+            document.getElementById("payment-method").value = "credit-card"; // Set default payment method or choose an appropriate default
+
+            // Reset the total amount display
+            document.getElementById("total-amount").textContent = "Total Amount: $0.00";
+        }
+    </script>
+</body>
+</html>
